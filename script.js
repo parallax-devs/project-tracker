@@ -8,7 +8,7 @@ const projectNameInput = document.querySelector("#project-name");
 const projectCategoryInput = document.querySelector("#project-category");
 const projectNotesInput = document.querySelector("#project-notes");
 const completedEmpty = document.querySelector("#completed-empty");
-const projects = [
+const defaultProjects = [
     {
         name: "Portfolio Website",
         category: "Web",
@@ -28,6 +28,11 @@ const projects = [
         status: "review"
     }
 ];
+const savedProjects = localStorage.getItem("projects");
+const projects= savedProjects ? JSON. parse(savedProjects) : defaultProjects;
+function saveProjects() {
+    localStorage.setItem("projects", JSON.stringify(projects));
+}
 function updateEmptyMessage() {
     if (completedColumn.querySelector(".project-card")) {
         completedEmpty.style.display = "none";
@@ -57,6 +62,7 @@ function createProjectCard(project) {
         const newStatus = statusSelect.value
         console.log("Status changed to: " + newStatus);
         project.status = newStatus;
+        saveProjects();
         console.log(project);
         if (newStatus === "backlog") {
             backlogColumn.appendChild(card);
@@ -102,6 +108,7 @@ button.addEventListener("click", function () {
         status: "backlog"
     }
     projects.push(project);
+    saveProjects();
     const card = createProjectCard(project);
     backlogColumn.appendChild(card);
     projectNameInput.value = "";
