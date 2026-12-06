@@ -8,6 +8,7 @@ A basic Kanban-style project tracker built using HTML, CSS and JavaScript.
 - Organize projects into four stages
 - Move projects between stages
 - Responsive and clean interface
+- Option to delete projects with confirmation
 - Saves projects using localStorage
 
 #technologies used
