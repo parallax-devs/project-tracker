@@ -56,8 +56,19 @@ function createProjectCard(project) {
             <option value="review" ${project.status === "review" ? "selected" : ""}>Review</option>
             <option value="completed" ${project.status === "completed" ? "selected" : ""}>Completed</option>
         </select>
+        <button class="delete-project">Delete</button>
     `;
     const statusSelect = card.querySelector(".project-status");
+    const deleteButton = card.querySelector(".delete-project");
+    deleteButton.addEventListener("click", function() {
+        if (confirm("Are you sure you want to delete this project?")) {
+            const projectIndex = projects.indexOf(project);
+            projects.splice(projectIndex, 1);
+            card.remove();
+            saveProjects();
+            updateEmptyMessage();
+        }
+});
     statusSelect.addEventListener("change", function () {
         const newStatus = statusSelect.value
         console.log("Status changed to: " + newStatus);
