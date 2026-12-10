@@ -56,9 +56,77 @@ function createProjectCard(project) {
             <option value="review" ${project.status === "review" ? "selected" : ""}>Review</option>
             <option value="completed" ${project.status === "completed" ? "selected" : ""}>Completed</option>
         </select>
+        <button class="edit-project">Edit</button>
         <button class="delete-project">Delete</button>
     `;
     const statusSelect = card.querySelector(".project-status");
+    const editButton = card.querySelector(".edit-project");
+    editButton.addEventListener("click", function() {
+        const nameInput = document.createElement("input");
+        nameInput.value = project.name;
+        const projectTitle = card.querySelector("h3");
+        projectTitle.replaceWith(nameInput);
+        const notesInput = document.createElement("textarea");
+        notesInput.value = project.notes;
+        const projectNotes = card.querySelector("p");
+        projectNotes.replaceWith(notesInput);
+        const categoryInput = document.createElement("select");
+        const categories = ["Design", "Web", "Hardware"];
+        categories.forEach(function (category) {
+            const option = document.createElement("option");
+            option.value=category;
+            option.textContent=category;
+            if (category === project.category) {
+                option.selected = true;
+            }
+            categoryInput.appendChild(option);
+        });
+        const projectCategory = card.querySelector(".category");
+        projectCategory.replaceWith(categoryInput);
+        editButton.style.display = "none";
+        const saveButton = document.createElement("button");
+        saveButton.textContent = "Save";
+        saveButton.className = "save-project";
+        const cancelButton = document.createElement("button");
+        cancelButton.textContent = "Cancel";
+        cancelButton.className = "cancel-edit";
+        const editActions= document.createElement("div");
+        editActions.className = "edit-actions";
+        editActions.append(saveButton, cancelButton);
+        card.appendChild(editActions);
+        saveButton.addEventListener("click", function() {
+        project.name = nameInput.value;
+        project.notes = notesInput.value;
+        project.category = categoryInput.value;
+        saveProjects();
+        const newTitle = document.createElement("h3");
+        newTitle.textContent = project.name;
+        nameInput.replaceWith(newTitle);
+        const newNotes = document.createElement("p");
+        newNotes.textContent = project.notes;
+        notesInput.replaceWith(newNotes);
+        const newCategory = document.createElement("span");
+        newCategory.className = "category " + project.category.toLowerCase();
+        newCategory.textContent = project.category;
+        categoryInput.replaceWith(newCategory);
+        editButton.style.display = "inline-block";
+        editActions.remove();
+    });
+    cancelButton.addEventListener("click", function() {
+        const oldTitle = document.createElement("h3");
+        oldTitle.textContent = project.name;
+        nameInput.replaceWith(oldTitle);
+        const oldNotes = document.createElement("p");
+        oldNotes.textContent = project.notes;
+        notesInput.replaceWith(oldNotes);
+        const oldCategory = document.createElement("span");
+        oldCategory.className = "category " + project.category.toLowerCase();
+        oldCategory.textContent = project.category;
+        categoryInput.replaceWith(oldCategory);
+        editButton.style.display = "inline-block";
+        editActions.remove();
+    });
+    });
     const deleteButton = card.querySelector(".delete-project");
     deleteButton.addEventListener("click", function() {
         if (confirm("Are you sure you want to delete this project?")) {

@@ -145,3 +145,68 @@ body {
     border-color: #3b82f6;
     box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
 }
+.delete-project{
+    padding: 8px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background-color: #fef2f2;
+    color: #dc2626;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.delete-project:hover{
+    background-color: #dc2626;
+    color: #ffffff;
+}
+.edit-project{
+    padding: 8px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    background-color: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.edit-project:hover{
+    background-color: #2563eb;
+    color: #ffffff;
+}
+.save-project {
+    padding: 7px 12px;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    background-color: #f0fdf4;
+    color: #16a34a;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.save-project:hover {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+.cancel-edit {
+    padding: 7px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: #f9fafb;
+    color: #4b5563;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.cancel-edit:hover {
+    background-color: #4b5563;
+    color: #ffffff;
+}
+.edit-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+.edit-project,
+.delete-project {
+    margin-top: 10px;
+}
