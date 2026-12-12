@@ -210,3 +210,18 @@ body {
 .delete-project {
     margin-top: 10px;
 }
+.project-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: bold;
+    vertical-align: middle;
+}

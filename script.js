@@ -1,4 +1,8 @@
 console.log("SCRIPT STARTED");
+const backlogCount = document.getElementById("backlog-count");
+const inProgressCount = document.getElementById("in-progress-count");
+const reviewCount = document.getElementById("review-count");
+const completedCount = document.getElementById("completed-count");
 const button = document.querySelector(".create-project-button");
 const backlogColumn = document.querySelector("#backlog-column");
 const inProgressColumn = document.querySelector("#in-progress-column");
@@ -28,6 +32,23 @@ const defaultProjects = [
         status: "review"
     }
 ];
+function updateProjectCounts() {
+    backlogCount.textContent = projects.filter(function(project) {
+        return project.status === "backlog";
+    }).length;
+
+    inProgressCount.textContent = projects.filter(function(project) {
+        return project.status === "in-progress";
+    }).length;
+
+    reviewCount.textContent = projects.filter(function(project) {
+        return project.status === "review";
+    }).length;
+
+    completedCount.textContent = projects.filter(function(project) {
+        return project.status === "completed";
+    }).length;
+}
 const savedProjects = localStorage.getItem("projects");
 const projects= savedProjects ? JSON. parse(savedProjects) : defaultProjects;
 function saveProjects() {
@@ -135,6 +156,7 @@ function createProjectCard(project) {
             card.remove();
             saveProjects();
             updateEmptyMessage();
+            updateProjectCounts();
         }
 });
     statusSelect.addEventListener("change", function () {
@@ -153,6 +175,7 @@ function createProjectCard(project) {
             completedColumn.appendChild(card);
         }
         updateEmptyMessage();
+        updateProjectCounts();
     });
     return card;
 }
@@ -173,8 +196,8 @@ projects.forEach(function (project) {
         completedColumn.appendChild(card);
     }
     updateEmptyMessage();
-
 });
+updateProjectCounts();
 button.addEventListener("click", function () {
     if (projectNameInput.value.trim() === "") {
         projectNameInput.value = "";
@@ -190,6 +213,8 @@ button.addEventListener("click", function () {
     saveProjects();
     const card = createProjectCard(project);
     backlogColumn.appendChild(card);
+    updateProjectCounts();
+    console.log("project counts updated");
     projectNameInput.value = "";
     projectCategoryInput.value = "design";
     projectNotesInput.value = "";
