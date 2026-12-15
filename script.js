@@ -1,4 +1,9 @@
 console.log("SCRIPT STARTED");
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+const supabaseUrl = "https://gxmgctbwmucuriyqijht.supabase.co";
+const supabaseKey = "sb_publishable_xTlo46IJXMcjvKlpwfreBQ_UKlSr9x8";
+const supabase = createClient(supabaseUrl, supabaseKey);
+console.log("Supabase client created");
 const backlogCount = document.getElementById("backlog-count");
 const inProgressCount = document.getElementById("in-progress-count");
 const reviewCount = document.getElementById("review-count");
