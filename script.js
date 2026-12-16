@@ -3,7 +3,27 @@ import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+
 const supabaseUrl = "https://gxmgctbwmucuriyqijht.supabase.co";
 const supabaseKey = "sb_publishable_xTlo46IJXMcjvKlpwfreBQ_UKlSr9x8";
 const supabase = createClient(supabaseUrl, supabaseKey);
-console.log("Supabase client created");
+const signupForm = document.getElementById("signup-form");
+signupForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const email = document.getElementById("signup-email").value;
+    const password = document.getElementById("signup-password").value;
+    const { data, error } = await supabase.auth.signUp({
+        email: email,
+        password: password
+    });
+    if (error) {
+        alert("Error signing up: " + error.message);
+    } else {
+        "Successfully signed up! Please check your email to confirm your account.";
+    }
+})
+async function fetchProjects() {
+    const { data, error } = await supabase.from("projects").select("*");
+    console.log("Fetched projects:", data);
+    console.log("Error fetching projects:", error);
+}
+
 const backlogCount = document.getElementById("backlog-count");
 const inProgressCount = document.getElementById("in-progress-count");
 const reviewCount = document.getElementById("review-count");
