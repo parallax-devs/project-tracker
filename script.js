@@ -3,7 +3,16 @@ import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+
 const supabaseUrl = "https://gxmgctbwmucuriyqijht.supabase.co";
 const supabaseKey = "sb_publishable_xTlo46IJXMcjvKlpwfreBQ_UKlSr9x8";
 const supabase = createClient(supabaseUrl, supabaseKey);
+supabase.auth.onAuthStateChange(function(event, session){
+    if (event == "PASSWORD_RECOVERY"){
+        document.getElementById("auth-section").style.display="none";
+        document.getElementById("reset-password-section").style.display="block";
+    }
+})
+window.supabase = supabase;
+console.log("Supabase client created:", window.supabase);
 const signupForm = document.getElementById("signup-form");
+const loginForm = document.getElementById("login-form");
 signupForm.addEventListener("submit", async function(event) {
     event.preventDefault();
     const email = document.getElementById("signup-email").value;
@@ -18,6 +27,47 @@ signupForm.addEventListener("submit", async function(event) {
         "Successfully signed up! Please check your email to confirm your account.";
     }
 })
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const email = document.getElementById("login-email").value;
+    const password = document.getElementById("login-password").value;
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+    if (error) {
+        alert("Error logging in: " + error.message);
+    } else {
+        alert("Successfully logged in!");
+    }
+});
+const resetPasswordForm = document.getElementById("reset-password-form");
+resetPasswordForm.addEventListener("sumbit", async function(event){
+    event.preventDefault();
+    const newPassword = document.getElementById("new-password").value;
+    const { data, error } = await supabase.auth.updateUser({
+        password: newPassword
+    });
+    if (error){
+        alert("Error updating password:" + error.message);
+    } else{
+        alert("Password Reset Successful");
+        resetPasswordForm.reset();
+    }
+})
+const forgotPasswordLink = document.getElementById("forgot-password");
+forgotPasswordLink.addEventListener("click", async function(event) {
+    event.preventDefault();
+    const email = document.getElementById("login-email").value;
+    const { data, error } = await supabase.auth.resetPasswordForEmail(email,{
+        redirectTo: "https://localhost:5500/index.html"
+    });
+    if (error) {
+        alert("Error resetting password: " + error.message);
+    } else {
+        alert("Password reset email sent!");
+    }
+});
 async function fetchProjects() {
     const { data, error } = await supabase.from("projects").select("*");
     console.log("Fetched projects:", data);
@@ -243,4 +293,4 @@ button.addEventListener("click", function () {
     projectNameInput.value = "";
     projectCategoryInput.value = "design";
     projectNotesInput.value = "";
-});
+}); 
