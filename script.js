@@ -3,12 +3,20 @@ import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+
 const supabaseUrl = "https://gxmgctbwmucuriyqijht.supabase.co";
 const supabaseKey = "sb_publishable_xTlo46IJXMcjvKlpwfreBQ_UKlSr9x8";
 const supabase = createClient(supabaseUrl, supabaseKey);
-supabase.auth.onAuthStateChange(function(event, session){
-    if (event == "PASSWORD_RECOVERY"){
-        document.getElementById("auth-section").style.display="none";
-        document.getElementById("reset-password-section").style.display="block";
+supabase.auth.onAuthStateChange(function(event, session) {
+    console.log("Auth event:", event);
+    console.log("Session:", session);
+
+    if (event === "PASSWORD_RECOVERY") {
+        document.getElementById("auth-section").style.display = "none";
+        document.getElementById("reset-password-section").style.display = "block";
     }
-})
+    if(session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")){
+        setTimeout(function(){
+            fetchProjects();
+        }, 0);
+    }
+});
 window.supabase = supabase;
 console.log("Supabase client created:", window.supabase);
 const signupForm = document.getElementById("signup-form");
@@ -68,11 +76,6 @@ forgotPasswordLink.addEventListener("click", async function(event) {
         alert("Password reset email sent!");
     }
 });
-async function fetchProjects() {
-    const { data, error } = await supabase.from("projects").select("*");
-    console.log("Fetched projects:", data);
-    console.log("Error fetching projects:", error);
-}
 
 const backlogCount = document.getElementById("backlog-count");
 const inProgressCount = document.getElementById("in-progress-count");
@@ -124,10 +127,18 @@ function updateProjectCounts() {
         return project.status === "completed";
     }).length;
 }
-const savedProjects = localStorage.getItem("projects");
-const projects= savedProjects ? JSON. parse(savedProjects) : defaultProjects;
+let projects= [];
 function saveProjects() {
     localStorage.setItem("projects", JSON.stringify(projects));
+}
+async function fetchProjects(){
+    const { data, error } = await supabase.from("projects").select("*");
+    if (error) {
+        console.log("error:", error);
+        return;
+    }
+    projects = data;
+    renderProjects();
 }
 function updateEmptyMessage() {
     if (completedColumn.querySelector(".project-card")) {
@@ -254,24 +265,29 @@ function createProjectCard(project) {
     });
     return card;
 }
+function renderProjects(){
+    document.querySelectorAll(".project-card").forEach(function(card) {
+        card.remove();
+    });
+    projects.forEach(function (project) {
 
-projects.forEach(function (project) {
+        const card = createProjectCard(project);
 
-    const card = createProjectCard(project);
-
-    if (project.status === "backlog") {
-        backlogColumn.appendChild(card);
-    } else if (project.status === "in-progress") {
-        inProgressColumn.appendChild(card);
-    }
-    else if (project.status === "review") {
-        reviewColumn.appendChild(card);
-    }  
-    else if (project.status === "completed") {
-        completedColumn.appendChild(card);
-    }
+        if (project.status === "backlog") {
+            backlogColumn.appendChild(card);
+        } else if (project.status === "in-progress") {
+            inProgressColumn.appendChild(card);
+        }
+        else if (project.status === "review") {
+            reviewColumn.appendChild(card);
+        }  
+        else if (project.status === "completed") {
+            completedColumn.appendChild(card);
+        }
+    });
+    updateProjectCounts();
     updateEmptyMessage();
-});
+}
 updateProjectCounts();
 button.addEventListener("click", function () {
     if (projectNameInput.value.trim() === "") {
