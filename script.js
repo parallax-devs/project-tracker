@@ -289,7 +289,12 @@ function renderProjects(){
     updateEmptyMessage();
 }
 updateProjectCounts();
-button.addEventListener("click", function () {
+button.addEventListener("click", async function () {
+    const { data: { user }, error  } = await supabase.auth.getUser();
+    if(error || !user){
+        alert("Please login before creating a project.")
+        return;
+    }
     if (projectNameInput.value.trim() === "") {
         projectNameInput.value = "";
         return;
@@ -298,11 +303,16 @@ button.addEventListener("click", function () {
         name: projectNameInput.value,
         category: projectCategoryInput.value,
         notes: projectNotesInput.value,
-        status: "backlog"
+        status: "backlog",
+        user_id: user.id
     }
-    projects.push(project);
-    saveProjects();
-    const card = createProjectCard(project);
+    const { data, error: insertError } = await supabase.from("projects").insert([project]).select();
+    if(insertError){
+        alert ("Error creating object:" + insertError.message)
+        return;
+    }
+    projects.push(data[0]); 
+    const card = createProjectCard(data[0]);
     backlogColumn.appendChild(card);
     updateProjectCounts();
     console.log("project counts updated");
