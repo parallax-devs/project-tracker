@@ -216,11 +216,19 @@ function createProjectCard(project) {
         editActions.className = "edit-actions";
         editActions.append(saveButton, cancelButton);
         card.appendChild(editActions);
-        saveButton.addEventListener("click", function() {
+        saveButton.addEventListener("click", async function() {
+            const { error } = await supabase.from("projects").update({
+                name: nameInput.value,
+                notes: notesInput.value,
+                category: categoryInput.value
+        }).eq("id", project.id);
+        if(error){
+            alert ("Error updating project: " + error.message)
+            return;
+        }
         project.name = nameInput.value;
         project.notes = notesInput.value;
         project.category = categoryInput.value;
-        saveProjects();
         const newTitle = document.createElement("h3");
         newTitle.textContent = project.name;
         nameInput.replaceWith(newTitle);
@@ -250,17 +258,21 @@ function createProjectCard(project) {
     });
     });
     const deleteButton = card.querySelector(".delete-project");
-    deleteButton.addEventListener("click", function() {
+    deleteButton.addEventListener("click", async function() {
         if (confirm("Are you sure you want to delete this project?")) {
+            const { error } = await supabase.from("projects").delete().eq("id", project.id)
+            if (error){
+                alert ("Error deleting project: " + error.message)
+                return;
+            }
             const projectIndex = projects.indexOf(project);
             projects.splice(projectIndex, 1);
             card.remove();
-            saveProjects();
             updateEmptyMessage();
             updateProjectCounts();
         }
 });
-    statusSelect.addEventListener("change", function () {
+    statusSelect.addEventListener("change", async function () {
         const newStatus = statusSelect.value
         console.log("Status changed to: " + newStatus);
         project.status = newStatus;
