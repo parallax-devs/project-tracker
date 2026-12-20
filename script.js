@@ -12,10 +12,25 @@ supabase.auth.onAuthStateChange(function(event, session) {
         document.getElementById("reset-password-section").style.display = "block";
     }
     if(session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")){
+        document.getElementById("auth-section").style.display = "none";
+        document.getElementById("logout-section").style.display = "block";
         setTimeout(function(){
             fetchProjects();
         }, 0);
     }
+    else if(event == "SIGNED_OUT"){
+        document.getElementById("auth-section").style.display = "block";
+        document.getElementById("logout-section").style.display = "none";
+        projects=[];
+        renderProjects();
+    }
+});
+const logoutButton = document.getElementById("logout-button");
+logoutButton.addEventListener("click", async function(){
+    const { error } = await supabase.auth.signOut();
+    if (error){
+        alert ("Error logging out: " + error.message)
+    } 
 });
 window.supabase = supabase;
 console.log("Supabase client created:", window.supabase);
