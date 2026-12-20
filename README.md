@@ -7,9 +7,9 @@ A basic Kanban-style project tracker built using HTML, CSS and JavaScript.
 - Add project name, category, notes
 - Organize projects into four stages
 - Move projects between stages
-- Responsive and clean interface
-- Options to edit and delete projects
-- Saves projects using localStorage
+- User authentication (Signup, Login, Logout)
+- Password recover functionality
+- Cloud based project storage using Supabase
 
 
 #technologies used
